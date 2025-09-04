@@ -1,0 +1,57 @@
+# MedTun Backend Configuration Template
+# Copy this file to application.properties and update with your settings
+
+# ================================
+# DATABASE CONFIGURATION
+# ================================
+# Update these values with your MySQL database settings
+spring.datasource.url=jdbc:mysql://localhost:3306/medtun_db
+spring.datasource.username=YOUR_DB_USERNAME
+spring.datasource.password=YOUR_DB_PASSWORD
+spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
+
+# ================================
+# JPA/HIBERNATE CONFIGURATION  
+# ================================
+spring.jpa.hibernate.ddl-auto=update
+spring.jpa.show-sql=false
+spring.jpa.properties.hibernate.format_sql=true
+spring.jpa.database-platform=org.hibernate.dialect.MySQL8Dialect
+
+# ================================
+# JWT CONFIGURATION
+# ================================
+# Generate a secure secret key for JWT tokens
+jwt.secret=YOUR_JWT_SECRET_KEY_HERE_MINIMUM_32_CHARACTERS
+jwt.expiration=86400000
+
+# ================================
+# SERVER CONFIGURATION
+# ================================
+server.port=8080
+
+# ================================
+# CORS CONFIGURATION
+# ================================
+# Frontend URL (update if different)
+cors.allowed-origins=http://localhost:3000
+
+# ================================
+# LOGGING CONFIGURATION
+# ================================
+logging.level.com.example.backend=INFO
+logging.level.org.springframework.security=DEBUG
+
+# ================================
+# PROFILE CONFIGURATION
+# ================================
+spring.profiles.active=development
+
+# ================================
+# SETUP INSTRUCTIONS
+# ================================
+# 1. Create a MySQL database named 'medtun_db'
+# 2. Update the database credentials above
+# 3. Generate a secure JWT secret (32+ characters)
+# 4. Rename this file to 'application.properties'
+# 5. Run the application with: ./mvnw spring-boot:run
